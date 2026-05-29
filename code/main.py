@@ -8,7 +8,7 @@ from game_data import TRAINER_DATA
 from groups import AllSprites
 from pytmx.util_pygame import load_pygame
 from settings import TILE_SIZE, WINDOW_HEIGHT, WINDOW_WIDTH, WORLD_LAYERS
-from sprites import AnimatedSprite, BorderSprite, CollidableSprite, MonsterPatchSprite, Sprite
+from sprites import AnimatedSprite, BorderSprite, CollidableSprite, MonsterPatchSprite, Sprite, TransitionSprite
 from support import (
     all_character_import,
     check_connections,
@@ -22,6 +22,7 @@ from support import (
 
 
 class Game:
+    # general
     def __init__(self):
         pygame.init()
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -32,6 +33,7 @@ class Game:
         self.all_sprites = AllSprites()
         self.collision_sprites = pygame.sprite.Group()
         self.character_sprites = pygame.sprite.Group()
+        self.transition_sprites = pygame.sprites.Group()
 
         self.import_assets()
         self.setup(self.tmx_maps['world'], 'house')
@@ -87,9 +89,15 @@ class Game:
                 CollidableSprite((obj.x, obj.y), obj.image, (self.all_sprites, self.collision_sprites))
 
         # transition objects
-        for obj in tmx_map;get_layer_by_name('transition'):
-            return
-              # collision objects
+        for obj in tmx_map.get_layer_by_name('transition'):
+            TransitionSprite(
+                (obj.x, obj.y),
+                (obj.width, obj.height),
+                (obj.properties['target'], obj.properties['pos']),
+                self.transition_sprites,
+            )
+
+        # collision objects
         for obj in tmx_map.get_layer_by_name('Collisions'):
             BorderSprite((obj.x, obj.y), pygame.Surface((obj.width, obj.height)), self.collision_sprites)
 
@@ -123,6 +131,7 @@ class Game:
                     radius=obj.properties['radius'],
                 )
 
+    # dialog system
     def input(self):
         if not self.dialog_tree:
             keys = pygame.key.get_just_pressed()
@@ -143,6 +152,12 @@ class Game:
     def end_dialog(self, character):
         self.dialog_tree = None
         self.player.unblock()
+
+    # transition system
+    def transition_check(self):
+        sprites = [sprite for sprite in self.transition_sprites if sprite.rect.colliderect(self.player.hitbox)]
+        if sprites:
+            self.player.block()
 
     def run(self):
         while True:
