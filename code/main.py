@@ -33,7 +33,7 @@ class Game:
         self.all_sprites = AllSprites()
         self.collision_sprites = pygame.sprite.Group()
         self.character_sprites = pygame.sprite.Group()
-        self.transition_sprites = pygame.sprites.Group()
+        self.transition_sprites = pygame.sprite.Group()
 
         self.import_assets()
         self.setup(self.tmx_maps['world'], 'house')
@@ -89,7 +89,7 @@ class Game:
                 CollidableSprite((obj.x, obj.y), obj.image, (self.all_sprites, self.collision_sprites))
 
         # transition objects
-        for obj in tmx_map.get_layer_by_name('transition'):
+        for obj in tmx_map.get_layer_by_name('Transition'):
             TransitionSprite(
                 (obj.x, obj.y),
                 (obj.width, obj.height),
@@ -166,6 +166,7 @@ class Game:
             # FPS of source pc is 560 fps LOL
             # dt is in ms
             dt = self.clock.tick() / 1000
+            self.display_surface.fill('black')
             # event loop
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -178,8 +179,10 @@ class Game:
             # TODO: make the out of bounds a coast line
             # draw sprites and then display
             self.input()
+            self.transition_check()
             self.all_sprites.update(dt)
-            self.display_surface.fill('black')
+
+            # drawing
             self.all_sprites.draw(self.player)
 
             # overlays
