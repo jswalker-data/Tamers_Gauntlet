@@ -69,7 +69,12 @@ class Game:
         }
 
         # import fonts
-        self.fonts = {'dialog': pygame.font.Font(join('graphics', 'fonts', 'PixeloidSans.ttf'), 30)}
+        self.fonts = {
+            'dialog': pygame.font.Font(join('graphics', 'fonts', 'PixeloidSans.ttf'), 30),
+            'regular': pygame.font.Font(join('graphics', 'fonts', 'PixeloidSans.ttf'), 18),
+            'small': pygame.font.Font(join('graphics', 'fonts', 'PixeloidSans.ttf'), 14),
+            'bold': pygame.font.Font(join('graphics', 'fonts', 'dogicapixelbold.otf'), 30),
+        }
 
     # setup the map
     # TODO: make this generic to all locations
@@ -227,8 +232,3 @@ class Game:
 
             self.tint_screen(dt)
             pygame.display.update()
-
-
-if __name__ == '__main__':
-    game = Game()
-    game.run()
