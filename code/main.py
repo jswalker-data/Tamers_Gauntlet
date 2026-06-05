@@ -20,6 +20,7 @@ from support import (
     import_tilemap,
     tmx_importer,
 )
+from monster import Monster
 
 
 class Game:
@@ -29,6 +30,14 @@ class Game:
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         pygame.display.set_caption('Tamers Gauntlet')
         self.clock = pygame.time.Clock()
+
+        # player monsters
+        self.player_monsters = {
+            0: Monster('Charmadillo', 30),
+            1: Monster('Atrox', 23),
+            2: Monster('Sparchu', 9),
+            3: Monster('Draem', 17),
+        }
 
         # groups
         self.all_sprites = AllSprites()
