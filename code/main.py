@@ -21,6 +21,7 @@ from support import (
     tmx_importer,
 )
 from monster import Monster
+from monster_index import MonsterIndex
 
 
 class Game:
@@ -56,7 +57,9 @@ class Game:
         self.import_assets()
         self.setup(self.tmx_maps['world'], 'house')
 
+        # overlays
         self.dialog_tree = None
+        self.monster_index = MonsterIndex(self.player_monsters, self.fonts)
 
     # create dict of assets and locations
     def import_assets(self):
