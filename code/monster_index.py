@@ -23,10 +23,26 @@ class MonsterIndex:
         self.visible_items = 6
         self.list_width = self.main_rect.width * 0.3
         self.item_height = self.main_rect.height / self.visible_items
+        self.index = 0
+
+    def input(self):
+        keys = pygame.key.get_just_pressed()
+        if keys[pygame.K_UP]:
+            self.index -= 1
+        if keys[pygame.K_DOWN]:
+            self.index += 1
+
+        self.index = self.index % len(self.monsters)
 
     def display_list(self):
+        v_offset = 0 if self.index < self.visible_items else -(self.index - self.visible_items + 1) * self.item_height
+
         for index, monster in self.monsters.items():
-            top = self.main_rect.top + index * self.item_height
+            # colours
+            bg_colour = COLOURS['grey'] if self.index != index else COLOURS['light']
+            text_colour = COLOURS['white']
+
+            top = self.main_rect.top + index * self.item_height + v_offset
             item_rect = pygame.FRect(self.main_rect.left, top, self.list_width, self.item_height)
 
             text_surf = self.font['regular'].render(monster.name, False, COLOURS['white'])
@@ -35,11 +51,14 @@ class MonsterIndex:
             icon_surf = self.icon_frames[monster.name]
             icon_rect = icon_surf.get_frect(center=item_rect.midleft + vector(45, 0))
 
-            pygame.draw.rect(self.display_surface, 'red', item_rect)
-            self.display_surface.blit(text_surf, text_rect)
-            self.display_surface.blit(icon_surf, icon_rect)
+            if item_rect.colliderect(self.main_rect):
+                pygame.draw.rect(self.display_surface, bg_colour, item_rect)
+                self.display_surface.blit(text_surf, text_rect)
+                self.display_surface.blit(icon_surf, icon_rect)
 
     def update(self, dt):
+        self.input()
+
         self.display_surface.blit(self.tint_surf, (0, 0))
         pygame.draw.rect(self.display_surface, 'black', self.main_rect)
         self.display_list()

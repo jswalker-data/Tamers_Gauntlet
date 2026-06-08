@@ -10,7 +10,7 @@ COLOURS = {
     'pure white': '#ffffff',
     'dark': '#2b292c',
     'light': '#c8c8c8',
-    'gray': '#3a373b',
+    'grey': '#3a373b',
     'gold': '#ffd700',
     'light-gray': '#4b484d',
     'fire': '#f8a060',
