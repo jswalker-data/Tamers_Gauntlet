@@ -24,6 +24,7 @@ class MonsterIndex:
         self.list_width = self.main_rect.width * 0.3
         self.item_height = self.main_rect.height / self.visible_items
         self.index = 0
+        self.selected_index = None
 
     def input(self):
         keys = pygame.key.get_just_pressed()
@@ -31,6 +32,15 @@ class MonsterIndex:
             self.index -= 1
         if keys[pygame.K_DOWN]:
             self.index += 1
+        if keys[pygame.K_SPACE]:
+            if self.selected_index is not None:
+                selected_monster = self.monsters[self.selected_index]
+                current_monster = self.monsters[self.index]
+                self.monsters[self.index] = selected_monster
+                self.monsters[self.selected_index] = current_monster
+                self.selected_index = None
+            else:
+                self.selected_index = self.index
 
         self.index = self.index % len(self.monsters)
 
@@ -40,19 +50,27 @@ class MonsterIndex:
         for index, monster in self.monsters.items():
             # colours
             bg_colour = COLOURS['grey'] if self.index != index else COLOURS['light']
-            text_colour = COLOURS['white']
+            text_colour = COLOURS['white'] if self.selected_index != index else COLOURS['gold']
 
             top = self.main_rect.top + index * self.item_height + v_offset
             item_rect = pygame.FRect(self.main_rect.left, top, self.list_width, self.item_height)
 
-            text_surf = self.font['regular'].render(monster.name, False, COLOURS['white'])
+            text_surf = self.font['regular'].render(monster.name, False, text_colour)
             text_rect = text_surf.get_frect(midleft=item_rect.midleft + vector(90, 0))
 
             icon_surf = self.icon_frames[monster.name]
             icon_rect = icon_surf.get_frect(center=item_rect.midleft + vector(45, 0))
 
             if item_rect.colliderect(self.main_rect):
-                pygame.draw.rect(self.display_surface, bg_colour, item_rect)
+                # check corners
+                if item_rect.collidepoint(self.main_rect.topleft):
+                    pygame.draw.rect(self.display_surface, bg_colour, item_rect, 0, 0, 12)
+                elif item_rect.collidepoint(self.main_rect.bottomleft + vector(1, -1)):
+                    pygame.draw.rect(self.display_surface, bg_colour, item_rect, 0, 0, 0, 0, 12, 0)
+
+                else:
+                    pygame.draw.rect(self.display_surface, bg_colour, item_rect)
+
                 self.display_surface.blit(text_surf, text_rect)
                 self.display_surface.blit(icon_surf, icon_rect)
 
