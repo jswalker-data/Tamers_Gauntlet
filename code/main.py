@@ -38,6 +38,10 @@ class Game:
             1: Monster('Atrox', 23),
             2: Monster('Sparchu', 9),
             3: Monster('Draem', 17),
+            4: Monster('Gulfin', 24),
+            5: Monster('Friolera', 17),
+            6: Monster('Gulfin', 28),
+            7: Monster('Gulfin', 21),
         }
 
         # groups
@@ -59,7 +63,8 @@ class Game:
 
         # overlays
         self.dialog_tree = None
-        self.monster_index = MonsterIndex(self.player_monsters, self.fonts)
+        self.monster_index = MonsterIndex(self.player_monsters, self.fonts, self.monster_frames)
+        self.index_open = False
 
     # create dict of assets and locations
     def import_assets(self):
@@ -70,6 +75,8 @@ class Game:
             'coast': coast_importer(24, 12, 'graphics', 'tilesets', 'coast'),
             'characters': all_character_import('graphics', 'characters'),
         }
+
+        self.monster_frames = {'icons': import_folder_dict('graphics', 'icons')}
 
         # import fonts
         self.fonts = {
@@ -170,6 +177,10 @@ class Game:
                         self.create_dialog(character)
                         character.can_rotate = False
 
+            if keys[pygame.K_RETURN]:
+                self.index_open = not self.index_open
+                self.player.blocked = not self.player.blocked
+
     def create_dialog(self, character):
         if not self.dialog_tree:
             self.dialog_tree = DialogTree(
@@ -232,6 +243,8 @@ class Game:
             # overlays
             if self.dialog_tree:
                 self.dialog_tree.update()
+            if self.index_open:
+                self.monster_index.update(dt)
 
             self.tint_screen(dt)
             pygame.display.update()
