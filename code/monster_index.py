@@ -74,6 +74,12 @@ class MonsterIndex:
                 self.display_surface.blit(text_surf, text_rect)
                 self.display_surface.blit(icon_surf, icon_rect)
 
+        # shadon
+        shadon_surf = pygame.Surface((4, self.main_rect.height))
+        self.display_surface.blit(shadow_surf, (self.main_rect.left + SELF.LIST_WIDTH - , self.main_rect.top))
+
+
+
     def update(self, dt):
         self.input()
 
