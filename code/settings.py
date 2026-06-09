@@ -12,7 +12,7 @@ COLOURS = {
     'light': '#c8c8c8',
     'grey': '#3a373b',
     'gold': '#ffd700',
-    'light-gray': '#4b484d',
+    'light-grey': '#4b484d',
     'fire': '#f8a060',
     'water': '#50b0d8',
     'plant': '#64a990',

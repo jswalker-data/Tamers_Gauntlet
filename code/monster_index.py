@@ -74,11 +74,17 @@ class MonsterIndex:
                 self.display_surface.blit(text_surf, text_rect)
                 self.display_surface.blit(icon_surf, icon_rect)
 
-        # shadon
-        shadon_surf = pygame.Surface((4, self.main_rect.height))
-        self.display_surface.blit(shadow_surf, (self.main_rect.left + SELF.LIST_WIDTH - , self.main_rect.top))
+                # lines
+                for i in range(min(self.visible_items, len(self.monsters))):
+                    y = self.main_rect.top + self.item_height * i
+                    left = self.main_rect.left
+                    right = self.main_rect.left + self.list_width
+                    pygame.draw.line(self.display_surface, COLOURS['light-grey'], (left, y), (right, y))
 
-
+        # shadow
+        shadow_surf = pygame.Surface((4, self.main_rect.height))
+        shadow_surf.set_alpha(100)
+        self.display_surface.blit(shadow_surf, (self.main_rect.left + self.list_width - 4, self.main_rect.top))
 
     def update(self, dt):
         self.input()
