@@ -86,9 +86,23 @@ class MonsterIndex:
         shadow_surf.set_alpha(100)
         self.display_surface.blit(shadow_surf, (self.main_rect.left + self.list_width - 4, self.main_rect.top))
 
+    def display_main(self, dt):
+        # mian bg
+        rect = pygame.FRect(
+            self.main_rect.left + self.list_width,
+            self.main_rect.top,
+            self.main_rect.width - self.list_width,
+            self.main_rect.height,
+        )
+
+        # monster display
+        top_rect = pygame.FRect(rect.topleft, rect.width, rect.height * 0.4)
+
+        pygame.draw.rect(self.display_surface, COLOURS['dark'], rect, 0, 12, 0, 12, 0)
+
     def update(self, dt):
         self.input()
 
         self.display_surface.blit(self.tint_surf, (0, 0))
-        pygame.draw.rect(self.display_surface, 'black', self.main_rect)
         self.display_list()
+        self.display_main(dt)
