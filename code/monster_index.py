@@ -1,5 +1,6 @@
 from settings import *
 import pygame
+from support import draw_bar
 
 
 class MonsterIndex:
@@ -113,6 +114,29 @@ class MonsterIndex:
         ]
         monster_rect = monster_surf.get_frect(center=top_rect.center)
         self.display_surface.blit(monster_surf, monster_rect)
+
+        # name
+        name_surf = self.font['bold'].render(monster.name, False, COLOURS['white'])
+        name_rect = name_surf.get_frect(topleft=top_rect.topleft + vector(10, 10))
+        self.display_surface.blit(name_surf, name_rect)
+
+        # level
+        level_surf = self.font['regular'].render(f'Lvl: {monster.level}', False, COLOURS['white'])
+        level_rect = level_surf.get_frect(bottomleft=top_rect.bottomleft + vector(10, -10))
+        self.display_surface.blit(level_surf, level_rect)
+        draw_bar(
+            surface=self.display_surface,
+            rect=pygame.FRect(level_rect.bottomleft, (100, 4)),
+            value=monster.xp,
+            max_value=monster.level_up,
+            colour=COLOURS['white'],
+            bg_colour=COLOURS['dark'],
+        )
+
+        # element
+        element_surf = self.font['regular'].render(monster.element, False, COLOURS['white'])
+        element_rect = element_surf.get_frect(bottomright=top_rect.bottomright + vector(-10, -10))
+        self.display_surface.blit(element_surf, element_rect)
 
     def update(self, dt):
         self.input()

@@ -117,6 +117,14 @@ def monster_importer(cols, rows, *path):
 
 
 # game functions
+def draw_bar(surface, rect, value, max_value, colour, bg_colour, radius=1):
+    ratio = rect.width / max_value
+    bg_rect = rect.copy()
+    progress_rect = pygame.FRect(rect.topleft, (value * ratio, rect.height))
+    load_pygame.draw.rect(surface, bg_colour, bg_rect, 0, radius)
+    pygame.draw.rect(surface, colour, progress_rect, 0, radius)
+
+
 def check_connections(radius, entity, target, tolerance=30):
     relation = vector(target.rect.center) - vector(entity.rect.center)
     if relation.length() < radius:
