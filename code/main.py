@@ -18,6 +18,7 @@ from support import (
     import_image,
     import_sub_folders,
     import_tilemap,
+    monster_importer,
     tmx_importer,
 )
 from monster import Monster
@@ -76,7 +77,10 @@ class Game:
             'characters': all_character_import('graphics', 'characters'),
         }
 
-        self.monster_frames = {'icons': import_folder_dict('graphics', 'icons')}
+        self.monster_frames = {
+            'icons': import_folder_dict('graphics', 'icons'),
+            'monsters': monster_importer(4, 2, 'graphics', 'monsters'),
+        }
 
         # import fonts
         self.fonts = {
