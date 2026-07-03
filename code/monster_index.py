@@ -8,7 +8,9 @@ class MonsterIndex:
         self.font = fonts
         self.monsters = monsters
 
+        # frames
         self.icon_frames = monster_frames['icons']
+        self.monster_frames = monster_frames['monsters']
 
         # tint surface
         self.tint_surf = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -101,8 +103,11 @@ class MonsterIndex:
 
         # monster display
         top_rect = pygame.FRect(rect.topleft, (rect.width, rect.height * 0.4))
-
         pygame.draw.rect(self.display_surface, COLOURS[monster.element], top_rect, 0, 0, 0, 12)
+
+        # monster animate
+        monster_surf = monster_frames[monster.name]['idle'][0]
+        print(monster_surf)
 
     def update(self, dt):
         self.input()
