@@ -122,7 +122,7 @@ class MonsterIndex:
 
         # level
         level_surf = self.font['regular'].render(f'Lvl: {monster.level}', False, COLOURS['white'])
-        level_rect = level_surf.get_frect(bottomleft=top_rect.bottomleft + vector(10, -10))
+        level_rect = level_surf.get_frect(bottomleft=top_rect.bottomleft + vector(10, -16))
         self.display_surface.blit(level_surf, level_rect)
         draw_bar(
             surface=self.display_surface,
@@ -137,6 +137,8 @@ class MonsterIndex:
         element_surf = self.font['regular'].render(monster.element, False, COLOURS['white'])
         element_rect = element_surf.get_frect(bottomright=top_rect.bottomright + vector(-10, -10))
         self.display_surface.blit(element_surf, element_rect)
+
+        # main
 
     def update(self, dt):
         self.input()
