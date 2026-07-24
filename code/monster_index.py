@@ -138,7 +138,27 @@ class MonsterIndex:
         element_rect = element_surf.get_frect(bottomright=top_rect.bottomright + vector(-10, -10))
         self.display_surface.blit(element_surf, element_rect)
 
-        # main
+        # health and energy
+        bar_data = {
+            'width': rect.width * 0.45,
+            'height': 30,
+            'top': top_rect.bottom + 50 + rect.width * 0.03,
+            'left_side': rect.left + rect.width / 4,
+        }
+
+        healthbar_rect = pygame.FRect((0,0), (bar_data['width'], bar_data['height'])).move_to(midtop = (bar_data['left_'], bar_data['top']))
+        pygame.draw.rect(self.display_surface, 'red', healthbar_rect)  
+
+
+
+
+        (self):
+            """The  property."""
+            return self._
+        
+        @.setter
+        def (self, value):
+            self._ = value
 
     def update(self, dt):
         self.input()
